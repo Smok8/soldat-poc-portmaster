@@ -1,4 +1,4 @@
-# OpenSoldat para PortMaster (experimental)
+# 🪖 OpenSoldat para PortMaster (experimental)
 
 Port de **OpenSoldat** a PortMaster (aarch64) hecho por **Smok**.
 OpenSoldat es el shooter 2D lateral gratuito y de código abierto con
@@ -15,7 +15,7 @@ Web oficial: https://opensoldat.com
 > difícil. Se publica documentado por si alguien quiere retomarlo o
 > forkearlo, no como port pulido.
 
-## Qué trae
+## ✨ Qué trae
 
 - Partida local contra bots sin conexión: el lanzador arranca un
   servidor local (CTF, 4 bots por equipo) y el cliente se conecta solo.
@@ -27,7 +27,7 @@ Web oficial: https://opensoldat.com
   a 640x480 y mira afinada para stick (`mouse_scale 5120`).
 - OpenGL de escritorio mediante gl4es incluido (pipeline fijo).
 
-## Instalación
+## 📦 Instalación
 
 1. Descarga `opensoldat-portmaster-v7.zip` de las releases.
 2. Cópialo sin descomprimir a `ports/autoinstall/` de tu tarjeta SD
@@ -37,14 +37,14 @@ Web oficial: https://opensoldat.com
 Necesitas una consola aarch64 con PortMaster y dos sticks analógicos.
 Probado en RG40XX H con Knulli.
 
-## Cómo empezar la partida
+## 🚀 Cómo empezar la partida
 
 El servidor local con bots arranca solo y entras directamente en el
 equipo **Alpha**. Al aparecer se abre el menú de armas: elige con
 cruceta arriba/abajo y confirma con **A**. Para cambiar de equipo o
 salir: **Start** y navega con la cruceta.
 
-## Controles
+## 🎮 Controles
 
 - Stick izquierdo: moverse (arriba saltar, abajo agacharse)
 - Stick derecho: apuntar (en menús, cursor; RT hace clic)
@@ -64,7 +64,7 @@ Ajustes editables: `mouse_scale` en `opensoldat/opensoldat.gptk`
 `opensoldat/configs/server.cfg`, mapas en
 `opensoldat/configs/mapslist.txt`.
 
-## Limitaciones honestas
+## ⚠️ Limitaciones honestas
 
 - **Apuntar con stick es difícil**: es la naturaleza del juego, no un
   fallo del port. Por eso queda como experimental/POC.
@@ -79,7 +79,7 @@ Ajustes editables: `mouse_scale` en `opensoldat/opensoldat.gptk`
 - Algún texto puede seguir en inglés.
 - No es una publicación oficial de PortMaster.
 
-## Cómo se hizo
+## 🛠️ Cómo se hizo
 
 Compilación cruzada de FreePascal 3.2.2 a aarch64, GameNetworkingSockets
 con protobuf/OpenSSL arm64, gl4es para el GL de escritorio, traducción
@@ -91,7 +91,7 @@ Nota para empaquetadores: en `port.json`, el campo `version` es la
 versión del **esquema** de PortMaster (máximo 4), no la versión del
 paquete. Poner un número mayor hace que el autoinstall dé FAILURE.
 
-## Licencia y créditos
+## 📜 Licencia y créditos
 
 - OpenSoldat: código MIT, contenido base CC-BY-4.0.
   https://opensoldat.com
