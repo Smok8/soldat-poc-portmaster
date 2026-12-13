@@ -1,0 +1,390 @@
+msgid "   Settings      : change% (present/default)"
+msgstr "   Ajustes       : cambio% (actual/por defecto)"
+
+msgid " %"
+msgstr " %"
+
+msgid "% = Accuracy"
+msgstr "% = Precisión"
+
+msgid "%s is muted"
+msgstr "%s está silenciado"
+
+msgid "%s is unmuted"
+msgstr "%s ya no está silenciado"
+
+msgid "%s wins"
+msgstr "%s gana"
+
+msgid "(Updated every 10 seconds)"
+msgstr "(Se actualiza cada 10 segundos)"
+
+msgid "0 Player"
+msgstr "0 Jugador"
+
+msgid "Acc."
+msgstr "Prec."
+
+msgid "Alpha"
+msgstr "Alfa"
+
+msgid "Alpha Team"
+msgstr "Equipo Alfa"
+
+msgid "Alpha team wins"
+msgstr "Gana el equipo Alfa"
+
+msgid "Ammo"
+msgstr "Munición"
+
+msgid "Ban"
+msgstr "Banear"
+
+msgid "Berserker"
+msgstr "Berserker"
+
+msgid "Bink"
+msgstr "Bink"
+
+msgid "Bravo"
+msgstr "Bravo"
+
+msgid "Bravo Team"
+msgstr "Equipo Bravo"
+
+msgid "Bravo team wins"
+msgstr "Gana el equipo Bravo"
+
+msgid "Can be thrown by holding throw weapon button"
+msgstr "Se puede lanzar manteniendo el botón de lanzar arma"
+
+msgid "Change map"
+msgstr "Cambiar mapa"
+
+msgid "Change team"
+msgstr "Cambiar de equipo"
+
+msgid "Charlie"
+msgstr "Charlie"
+
+msgid "Charlie Team"
+msgstr "Equipo Charlie"
+
+msgid "Charlie team wins"
+msgstr "Gana el equipo Charlie"
+
+msgid "Connection problem"
+msgstr "Problema de conexión"
+
+msgid "Connection timed out."
+msgstr "La conexión ha caducado."
+
+msgid "Connection timeout"
+msgstr "Tiempo de conexión agotado"
+
+msgid "Copied chat contents to clipboard"
+msgstr "Chat copiado al portapapeles"
+
+msgid "Could not find setup.sif. Loading default interface instead."
+msgstr "No se encontró setup.sif. Se carga la interfaz por defecto."
+
+msgid "Could not initialize PhysFS. Try to reinstall the game."
+msgstr "No se pudo inicializar PhysFS. Reinstala el juego."
+
+msgid "Could not initialize Steam API. Try to run the game directly through Steam"
+msgstr "No se pudo inicializar la API de Steam. Ejecuta el juego desde Steam"
+
+msgid "Could not load base game archive (game directory)."
+msgstr "No se pudo cargar el archivo base del juego (directorio)."
+
+msgid "Could not load base game archive (soldat.smod). Try to reinstall the game."
+msgstr "No se pudo cargar el archivo base (soldat.smod). Reinstala el juego."
+
+msgid "Could not load map: "
+msgstr "No se pudo cargar el mapa: "
+
+msgid "Damage"
+msgstr "Daño"
+
+msgid "Deaths:"
+msgstr "Muertes:"
+
+msgid "Default keys (shown for first 3 game runs)"
+msgstr "Teclas por defecto (se muestran las 3 primeras partidas)"
+
+msgid "Delay"
+msgstr "Retardo"
+
+msgid "Delta"
+msgstr "Delta"
+
+msgid "Delta Team"
+msgstr "Equipo Delta"
+
+msgid "Delta team wins"
+msgstr "Gana el equipo Delta"
+
+msgid "Demo stopped"
+msgstr "Demo detenida"
+
+msgid "ESC - return to game"
+msgstr "ESC - volver al juego"
+
+msgid "End of round..."
+msgstr "Fin de la ronda..."
+
+msgid "Exit to menu"
+msgstr "Salir al menú"
+
+msgid "F12 - Yes   F11 - No"
+msgstr "F12 - Sí   F11 - No"
+
+msgid "Failed copying chat to clipboard: %s"
+msgstr "Error al copiar el chat: %s"
+
+msgid "Failed to load demo file: "
+msgstr "Error al cargar la demo: "
+
+msgid "Failed to save screenshot on Steam"
+msgstr "Error al guardar la captura en Steam"
+
+msgid "Flame God"
+msgstr "Dios de las llamas"
+
+msgid "Following"
+msgstr "Siguiendo"
+
+msgid "Free Camera"
+msgstr "Cámara libre"
+
+msgid "Game paused"
+msgstr "Juego en pausa"
+
+msgid "Graphics restart"
+msgstr "Reinicio de gráficos"
+
+msgid "HS = Headshots"
+msgstr "HS = Tiros a la cabeza"
+
+msgid "Hits:"
+msgstr "Impactos:"
+
+msgid "Hold fire to shoot, inaccurate while moving"
+msgstr "Mantén fuego para disparar, impreciso en movimiento"
+
+msgid "Hold fire to shoot, while crouching or prone"
+msgstr "Mantén fuego para disparar, agachado o tumbado"
+
+msgid "Idle kick (didn't move mouse for > 3 minutes)"
+msgstr "Expulsión por inactividad (sin mover el ratón > 3 minutos)"
+
+msgid "Inh. Speed"
+msgstr "Vel. heredada"
+
+msgid "Initializing"
+msgstr "Inicializando"
+
+msgid "It's a tie"
+msgstr "Empate"
+
+msgid "Kick"
+msgstr "Expulsar"
+
+msgid "Kick player"
+msgstr "Expulsar jugador"
+
+msgid "Kills (HS):"
+msgstr "Bajas (HS):"
+
+msgid "Kills:"
+msgstr "Bajas:"
+
+msgid "Loading"
+msgstr "Cargando"
+
+msgid "Loading Weapon Names from"
+msgstr "Cargando nombres de armas desde"
+
+msgid "Map"
+msgstr "Mapa"
+
+msgid "No map has been voted"
+msgstr "No se ha votado ningún mapa"
+
+msgid "One of the fonts cannot be found. Please check your installation directory."
+msgstr "Falta una fuente. Revisa el directorio de instalación."
+
+msgid "Ping:"
+msgstr "Ping:"
+
+msgid "Player"
+msgstr "Jugador"
+
+msgid "Players"
+msgstr "Jugadores"
+
+msgid "Playing demo"
+msgstr "Reproduciendo demo"
+
+msgid "Points:"
+msgstr "Puntos:"
+
+msgid "Predator"
+msgstr "Depredador"
+
+msgid "Press ESC to quit the game"
+msgstr "Pulsa ESC para salir del juego"
+
+msgid "Press F4 to Save Screen Cap"
+msgstr "Pulsa F4 para guardar la captura"
+
+msgid "Press F5 to Cancel"
+msgstr "Pulsa F5 para cancelar"
+
+msgid "Press F5 to View Screen Cap"
+msgstr "Pulsa F5 para ver la captura"
+
+msgid "Primary Weapon:"
+msgstr "Arma principal:"
+
+msgid "Push"
+msgstr "Empuje"
+
+msgid "Rate"
+msgstr "Cadencia"
+
+msgid "Reason:"
+msgstr "Motivo:"
+
+msgid "Recoil"
+msgstr "Retroceso"
+
+msgid "Recording demo:"
+msgstr "Grabando demo:"
+
+msgid "Reload"
+msgstr "Recarga"
+
+msgid "Respawn in... %s"
+msgstr "Reapareces en... %s"
+
+msgid "Secondary Weapon:"
+msgstr "Arma secundaria:"
+
+msgid "Select"
+msgstr "Seleccionar"
+
+msgid "Select Team:"
+msgstr "Elige equipo:"
+
+msgid "Sensitivity:"
+msgstr "Sensibilidad:"
+
+msgid "Server Redirect"
+msgstr "Redirección de servidor"
+
+msgid "Server Website"
+msgstr "Web del servidor"
+
+msgid "Shots:"
+msgstr "Disparos:"
+
+msgid "Sniper Line disabled on this server"
+msgstr "Línea de francotirador desactivada en este servidor"
+
+msgid "Spectator"
+msgstr "Espectador"
+
+msgid "Speed"
+msgstr "Velocidad"
+
+msgid "Spread"
+msgstr "Dispersión"
+
+msgid "Style"
+msgstr "Estilo"
+
+msgid "Succesfully saved screenshot on Steam"
+msgstr "Captura guardada en Steam"
+
+msgid "The provided file is not valid: "
+msgstr "El archivo no es válido: "
+
+msgid "Time"
+msgstr "Tiempo"
+
+msgid "Time Left:"
+msgstr "Tiempo restante:"
+
+msgid "Type reason for vote:"
+msgstr "Motivo de la votación:"
+
+msgid "Voter:"
+msgstr "Votante:"
+
+msgid "Weapon:"
+msgstr "Arma:"
+
+msgid "Weapons Mod"
+msgstr "Mod de armas"
+
+msgid "Weapons menu active"
+msgstr "Menú de armas activo"
+
+msgid "Weapons menu disabled"
+msgstr "Menú de armas desactivado"
+
+msgid "Welcome to OpenSoldat"
+msgstr "Bienvenido a OpenSoldat"
+
+msgid "You have survived"
+msgstr "Has sobrevivido"
+
+msgid "You have voted on %s"
+msgstr "Has votado por %s"
+
+msgid "You have voted to kick"
+msgstr "Has votado expulsar"
+
+msgid "You have voted to kick %s"
+msgstr "Has votado expulsar a %s"
+
+msgid "[A]/[D] move left/right"
+msgstr "[A]/[D] moverse izquierda/derecha"
+
+msgid "[Left Mouse] fire!"
+msgstr "[Ratón izq.] ¡fuego!"
+
+msgid "[Q] change weapon / [F] throw weapon"
+msgstr "[Q] cambiar arma / [F] lanzar arma"
+
+msgid "[R] reloads weapon"
+msgstr "[R] recargar arma"
+
+msgid "[Right Mouse] jet boots"
+msgstr "[Ratón der.] botas cohete"
+
+msgid "[T] chat / [Y] team chat"
+msgstr "[T] chat / [Y] chat de equipo"
+
+msgid "[W]/[S]/[X] jump / crouch / lie down"
+msgstr "[W]/[S]/[X] saltar / agacharse / tumbarse"
+
+msgid "from the game"
+msgstr "de la partida"
+
+msgid "hold [E] to toss grenade"
+msgstr "mantén [E] para lanzar granada"
+
+msgid "minutes"
+msgstr "minutos"
+
+msgid "players left"
+msgstr "jugadores restantes"
+
+msgid "seconds"
+msgstr "segundos"
+
+msgid "team players left"
+msgstr "jugadores del equipo restantes"
+

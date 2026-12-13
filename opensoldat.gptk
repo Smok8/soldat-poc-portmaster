@@ -1,0 +1,52 @@
+# OpenSoldat twin-stick mapping for gptokeyb (PortMaster)
+#
+# How a match starts: you join Alpha automatically (cl_player_team 1 in
+# configs/player.cfg; set 2 for Bravo, 0 to be asked). On respawn the
+# weapons menu opens with the first weapon preselected: dpad up/down
+# chooses, A confirms. Select reopens the weapons menu while dead.
+#
+# Menus (team / weapons / Esc): dpad moves the selection (highlighted
+# in amber), A confirms, Start opens/closes the Esc menu. In the map
+# menu dpad left/right changes the map, A votes for it. The right
+# stick also moves the cursor and RT clicks, as upstream.
+#
+# In game:
+#   Left stick   move (up = jump, down = crouch)
+#   Right stick  aim (mouse)
+#   RT           fire          LT  jetpack (held)
+#   A            jump          B   prone
+#   X            reload        Y   change weapon
+#   L1           grenade       R1  drop weapon
+#   L3           scoreboard    R3  throw flag
+#   Select       weapons menu  Start  Esc menu (exit / change team)
+#
+# Tune aim speed with mouse_scale (smaller = faster) if needed.
+# v5: 4096 + cl_sensitivity 0.8 = half the v4 aim speed (was too fast,
+# the view left the character). Raise mouse_scale for slower aim.
+back = tab
+start = esc
+a = w
+b = x
+x = r
+y = q
+l1 = e
+l2 = space
+r1 = f
+r2 = mouse_left
+l3 = f1
+r3 = g
+up = up
+down = down
+left = left
+right = right
+left_analog_up = w
+left_analog_down = s
+left_analog_left = a
+left_analog_right = d
+right_analog_up = mouse_movement_up
+right_analog_down = mouse_movement_down
+right_analog_left = mouse_movement_left
+right_analog_right = mouse_movement_right
+deadzone_triggers = 3000
+mouse_scale = 5120
+mouse_delay = 10

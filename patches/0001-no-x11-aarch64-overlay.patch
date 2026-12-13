@@ -1,0 +1,81 @@
+diff --git a/3rdparty/SDL2-for-Pascal/sdl2.pas b/3rdparty/SDL2-for-Pascal/sdl2.pas
+index 5a214bf..a82ce99 100644
+--- a/3rdparty/SDL2-for-Pascal/sdl2.pas
++++ b/3rdparty/SDL2-for-Pascal/sdl2.pas
+@@ -100,7 +100,7 @@ interface
+       Windows;
+   {$ENDIF}
+ 
+-  {$IF DEFINED(UNIX) AND NOT DEFINED(ANDROID)}
++  {$IF DEFINED(UNIX) AND NOT DEFINED(ANDROID) AND NOT DEFINED(SDL_NO_X11)}
+     uses
+       {$IFDEF DARWIN}
+       CocoaAll;
+diff --git a/3rdparty/SDL2-for-Pascal/sdlsyswm.inc b/3rdparty/SDL2-for-Pascal/sdlsyswm.inc
+index e17f839..b555a19 100644
+--- a/3rdparty/SDL2-for-Pascal/sdlsyswm.inc
++++ b/3rdparty/SDL2-for-Pascal/sdlsyswm.inc
+@@ -5,7 +5,7 @@
+ {$ENDIF}
+ 
+ {$IF DEFINED (LINUX) OR DEFINED(UNIX)}
+-   {$IF NOT (DEFINED(DARWIN) OR DEFINED(ANDROID))}
++   {$IF NOT (DEFINED(DARWIN) OR DEFINED(ANDROID) OR DEFINED(SDL_NO_X11))}
+       {$DEFINE SDL_VIDEO_DRIVER_X11}
+    {$ENDIF}
+ {$IFEND}
+diff --git a/client/Client.pas b/client/Client.pas
+index cce70f9..1c354e4 100644
+--- a/client/Client.pas
++++ b/client/Client.pas
+@@ -689,6 +689,9 @@ begin
+       Exit;
+     end;
+     GameModChecksum := Sha1File(BaseDirectory + '/soldat.smod', 4096);
++    // PortMaster: overlay loose files from the game directory (e.g.
++    // txt/es.mo translation) on top of the base archive.
++    PhysFS_mount(PChar(BaseDirectory), '/', True);
+   end;
+ 
+   // Now that the game archive is mounted, and we have UserDirectory and BaseDirectory set,
+diff --git a/client/libs/dglOpenGL/dglOpenGL.pas b/client/libs/dglOpenGL/dglOpenGL.pas
+index b2fe6bf..65d4b78 100644
+--- a/client/libs/dglOpenGL/dglOpenGL.pas
++++ b/client/libs/dglOpenGL/dglOpenGL.pas
+@@ -174,7 +174,7 @@ uses
+   SysUtils
+   {$IFDEF DGL_WIN}, Windows{$ENDIF}
+   {$IFDEF DGL_64BIT} ,math {$ENDIF}
+-  {$IFDEF DGL_LINUX}, X, XLib, XUtil{$ENDIF}
++  {$IF DEFINED(DGL_LINUX) AND NOT DEFINED(SDL_NO_X11)}, X, XLib, XUtil{$ENDIF}
+   {$IFDEF DGL_SDL}, SDL2{$ENDIF}
+   ;
+ 
+@@ -327,6 +327,12 @@ type
+ 
+ 
+   // GLX
++  {$IFDEF SDL_NO_X11}
++    // No X11 on PortMaster/KMSDRM: dummy types, GL loaded via SDL
++    TXID = PtrUInt;
++    PDisplay = Pointer;
++    PXVisualInfo = Pointer;
++  {$ENDIF}
+   {$IFDEF DGL_LINUX}
+     GLXContext = Pointer;
+     GLXContextID = TXID;
+diff --git a/server/Server.pas b/server/Server.pas
+index 0f9fca5..f610216 100644
+--- a/server/Server.pas
++++ b/server/Server.pas
+@@ -577,8 +577,8 @@ begin
+   WriteLn('');
+   WriteLn(StringOfChar('-', 79));
+ 
+-  {$IFNDEF CPUARM}
+-  // Disable FPU exceptions
++  {$IF DEFINED(CPUX86) OR DEFINED(CPUX86_64)}
++  // Disable FPU exceptions (x86 only; aarch64 has no 8087 control word)
+   Set8087CW($133F);
+   {$ENDIF}
+ 

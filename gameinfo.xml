@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./OpenSoldat.sh</path>
+    <name>OpenSoldat</name>
+    <desc>OpenSoldat is a free, open-source 2D side-view shooter with jetpacks, fast movement and bots. Play capture the flag solo against AI with an automatic local server, or join online servers over Wi-Fi. Personal learning port with Spanish menus and twin-stick controls.</desc>
+    <releasedate>20261212T000000</releasedate>
+    <developer>OpenSoldat contributors</developer>
+    <publisher>OpenSoldat contributors</publisher>
+    <genre>Action Shooter</genre>
+    <image>./opensoldat/cover.png</image>
+  </game>
+</gameList>

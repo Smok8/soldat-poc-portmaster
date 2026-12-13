@@ -1,0 +1,186 @@
+diff --git a/client/InterfaceGraphics.pas b/client/InterfaceGraphics.pas
+index 0b9fe40..2316207 100644
+--- a/client/InterfaceGraphics.pas
++++ b/client/InterfaceGraphics.pas
+@@ -649,6 +649,28 @@ begin
+     FormatFloat('0.####', Attr.Def) + ')';
+ end;
+ 
++// PortMaster/gamepad: clear highlight behind the selected menu entry.
++// Upstream only shifts the text by 1px (and recolours it in some menus),
++// which is nearly invisible on a small handheld screen, especially when
++// navigating with the dpad instead of hovering with a mouse.
++procedure RenderMenuHighlight(Btn: PGameButton; dx: Single = 0; dy: Single = 0);
++begin
++  if Btn = nil then
++    Exit;
++  // Translucent amber box over the whole button rect.
++  GfxDrawQuad(nil,
++    GfxVertex(Btn.x1 + dx, Btn.y1 + dy, 0, 0, RGBA(255, 180, 0, 90)),
++    GfxVertex(Btn.x2 + dx, Btn.y1 + dy, 0, 0, RGBA(255, 180, 0, 90)),
++    GfxVertex(Btn.x2 + dx, Btn.y2 + dy, 0, 0, RGBA(255, 180, 0, 90)),
++    GfxVertex(Btn.x1 + dx, Btn.y2 + dy, 0, 0, RGBA(255, 180, 0, 90)));
++  // Solid marker bar on the left edge.
++  GfxDrawQuad(nil,
++    GfxVertex(Btn.x1 + dx, Btn.y1 + dy, 0, 0, RGBA(255, 200, 40, 255)),
++    GfxVertex(Btn.x1 + dx + 4, Btn.y1 + dy, 0, 0, RGBA(255, 200, 40, 255)),
++    GfxVertex(Btn.x1 + dx + 4, Btn.y2 + dy, 0, 0, RGBA(255, 200, 40, 255)),
++    GfxVertex(Btn.x1 + dx, Btn.y2 + dy, 0, 0, RGBA(255, 200, 40, 255)));
++end;
++
+ procedure RenderWeaponMenuText;
+ var
+   i: Integer = 0;
+@@ -679,6 +701,9 @@ begin
+ 
+   GfxTextVerticalAlign(GFX_TOP);
+ 
++  if HoveredMenu = LimboMenu then
++    RenderMenuHighlight(HoveredButton);
++
+   for i := Low(LimboMenu.Button) to High(LimboMenu.Button) do
+   begin
+     Btn := @LimboMenu.Button[i];
+@@ -788,6 +813,9 @@ begin
+     EscMenu.y + EscMenu.h + dy);
+   GfxTextVerticalAlign(GFX_TOP);
+ 
++  if HoveredMenu = EscMenu then
++    RenderMenuHighlight(HoveredButton, dx, dy);
++
+   SetFontStyle(FONT_MENU);
+   GfxTextColor(RGBA($FFFFFF, 250));
+   for i := Low(EscMenu.Button) to High(EscMenu.Button) do
+@@ -836,6 +864,9 @@ begin
+   GfxTextColor(RGBA(234, 234, 234, Alpha));
+   GfxDrawText(_('Select Team:'), 55, 165);
+ 
++  if HoveredMenu = TeamMenu then
++    RenderMenuHighlight(HoveredButton);
++
+   for i := Low(TeamMenu.Button) to High(TeamMenu.Button) do
+   begin
+     Btn := @TeamMenu.Button[i];
+@@ -886,6 +917,9 @@ begin
+     end;
+   end;
+ 
++  if HoveredMenu = KickMenu then
++    RenderMenuHighlight(HoveredButton);
++
+   GfxTextColor(RGBA($FFFFFF, 250));
+ 
+   for i := Low(KickMenu.Button) to High(KickMenu.Button) do
+@@ -926,6 +960,9 @@ begin
+     GfxDrawText(Str, Btn.x1, Btn.y1 - 15);
+   end;
+ 
++  if HoveredMenu = MapMenu then
++    RenderMenuHighlight(HoveredButton);
++
+   GfxTextColor(RGBA($FFFFFF, 250));
+ 
+   for i := Low(MapMenu.Button) to High(MapMenu.Button) do
+diff --git a/shared/Cvar.pas b/shared/Cvar.pas
+index 404c710..dda25c4 100644
+--- a/shared/Cvar.pas
++++ b/shared/Cvar.pas
+@@ -199,7 +199,18 @@ end;
+ 
+ function r_zoomChange(Cvar: TCvarBase; NewValue: Single): Boolean;
+ begin
+-  if MySprite = 0 then
++  // PortMaster/gamepad: negative zoom (zoom in, bigger characters, less
++  // field of view) is allowed for players too, down to -0.6. It only
++  // reduces what you can see, so it gives no competitive advantage, and
++  // it makes the game readable on small 640x480 handheld screens. It can
++  // also be seeded from graphics.cfg before joining (MySprite = 0).
++  // Positive zoom (seeing more) stays spectator-only, as upstream.
++  if (NewValue >= -0.6) and (NewValue <= 0) then
++  begin
++    Cvar.FErrorMessage := '';
++    Result := True;
++  end
++  else if MySprite = 0 then
+   begin
+     Cvar.FErrorMessage := 'You need to be in-game to set zoom.';
+     Result := False;
+diff --git a/client/ControlGame.pas b/client/ControlGame.pas
+--- a/client/ControlGame.pas
++++ b/client/ControlGame.pas
+@@ -517,6 +517,17 @@
+     else
+       GameMenuShow(EscMenu, not EscMenu.Active);
+   end
++  else if (KeyCode = SDL_SCANCODE_LEFT) and MapMenu.Active then
++    // PortMaster/gamepad: dpad left/right changes the map directly in the
++    // map menu (the <<<< / >>>> buttons), instead of only moving the
++    // selection between them. A confirms with Select.
++    Result := GameMenuAction(MapMenu, 0)
++  else if (KeyCode = SDL_SCANCODE_RIGHT) and MapMenu.Active then
++    Result := GameMenuAction(MapMenu, 1)
++  else if (KeyCode = SDL_SCANCODE_LEFT) and KickMenu.Active then
++    Result := GameMenuAction(KickMenu, 0)
++  else if (KeyCode = SDL_SCANCODE_RIGHT) and KickMenu.Active then
++    Result := GameMenuAction(KickMenu, 1)
+   else if (KeyCode = SDL_SCANCODE_UP) or (KeyCode = SDL_SCANCODE_LEFT) then
+     // PortMaster/gamepad: dpad navigates menus (they are mouse/numeric only
+     // upstream, which is unusable with a pad).
+diff --git a/client/GameMenus.pas b/client/GameMenus.pas
+--- a/client/GameMenus.pas
++++ b/client/GameMenus.pas
+@@ -303,11 +303,23 @@
+ 
+   GameMenuMouseMove();
+ 
+-  // PortMaster/gamepad: preselect the first entry of the team and weapons
+-  // menus so they can be driven with dpad + confirm without a mouse.
+-  if Show and ((Menu = TeamMenu) or (Menu = LimboMenu)) and
+-    (HoveredButton = nil) then
+-    GameMenuNavigate(1);
++  // PortMaster/gamepad: preselect an entry of every menu so it can be
++  // driven with dpad + confirm without a mouse, and so the highlight
++  // shows where you are. The map menu preselects Select (dpad left/right
++  // changes the map, A votes for it).
++  if Show and (Menu <> nil) and (HoveredMenu <> Menu) then
++  begin
++    HoveredMenu := nil;
++    HoveredButton := nil;
++    if Menu = MapMenu then
++    begin
++      GameMenuNavigate(1);
++      GameMenuNavigate(1);
++      GameMenuNavigate(1);
++    end
++    else
++      GameMenuNavigate(1);
++  end;
+ end;
+ 
+ function GameMenuAction(Menu: PGameMenu; ButtonIndex: Integer): Boolean;
+@@ -532,16 +544,19 @@
+ begin
+   Result := False;
+   Menu := nil;
+-  if EscMenu.Active then
++  // PortMaster/gamepad: map/kick menus open on top of the Esc menu (which
++  // stays active), so they must win navigation priority over it. Before
++  // this, dpad in the map menu moved the hidden Esc selection instead.
++  if MapMenu.Active then
++    Menu := MapMenu
++  else if KickMenu.Active then
++    Menu := KickMenu
++  else if EscMenu.Active then
+     Menu := EscMenu
+   else if TeamMenu.Active then
+     Menu := TeamMenu
+   else if LimboMenu.Active then
+-    Menu := LimboMenu
+-  else if KickMenu.Active then
+-    Menu := KickMenu
+-  else if MapMenu.Active then
+-    Menu := MapMenu;
++    Menu := LimboMenu;
+   if Menu = nil then
+     Exit;
+ 

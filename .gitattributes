@@ -1,0 +1,5 @@
+*.md linguist-documentation
+*.patch linguist-documentation
+*.sh linguist-language=Shell
+*.py linguist-language=Python
+*.po linguist-documentation

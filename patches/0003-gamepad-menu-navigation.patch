@@ -1,0 +1,115 @@
+diff --git a/client/ControlGame.pas b/client/ControlGame.pas
+index 7fb674a..aba1264 100644
+--- a/client/ControlGame.pas
++++ b/client/ControlGame.pas
+@@ -517,6 +517,21 @@ begin
+     else
+       GameMenuShow(EscMenu, not EscMenu.Active);
+   end
++  else if (KeyCode = SDL_SCANCODE_UP) or (KeyCode = SDL_SCANCODE_LEFT) then
++    // PortMaster/gamepad: dpad navigates menus (they are mouse/numeric only
++    // upstream, which is unusable with a pad).
++    Result := GameMenuNavigate(-1)
++  else if (KeyCode = SDL_SCANCODE_DOWN) or (KeyCode = SDL_SCANCODE_RIGHT) then
++    Result := GameMenuNavigate(1)
++  else if (KeyCode = SDL_SCANCODE_RETURN) or (KeyCode = SDL_SCANCODE_KP_ENTER) or
++    (KeyCode = SDL_SCANCODE_SPACE) or (KeyCode = SDL_SCANCODE_W) then
++  begin
++    // Confirm the dpad-selected menu entry. W/Space are jump/jet in game,
++    // but while a menu entry is selected they confirm it instead.
++    if (HoveredButton <> nil) and (EscMenu.Active or TeamMenu.Active or
++      LimboMenu.Active or KickMenu.Active or MapMenu.Active) then
++      Result := GameMenuClick();
++  end
+   else if (KeyCode >= SDL_SCANCODE_1) and (KeyCode <= SDL_SCANCODE_0) then
+   begin
+     if TeamMenu.Active then
+diff --git a/client/GameMenus.pas b/client/GameMenus.pas
+index ad6c778..91f0761 100644
+--- a/client/GameMenus.pas
++++ b/client/GameMenus.pas
+@@ -46,6 +46,7 @@ procedure InitGameMenus;
+ procedure GameMenuShow(Menu: PGameMenu; Show: Boolean = True);
+ function  GameMenuAction(Menu: PGameMenu; ButtonIndex: Integer): Boolean;
+ procedure GameMenuMouseMove();
++function  GameMenuNavigate(Direction: Integer): Boolean;
+ function  GameMenuClick(): Boolean;
+ 
+ 
+@@ -301,6 +302,12 @@ begin
+     Menu.Active := Show;
+ 
+   GameMenuMouseMove();
++
++  // PortMaster/gamepad: preselect the first entry of the team and weapons
++  // menus so they can be driven with dpad + confirm without a mouse.
++  if Show and ((Menu = TeamMenu) or (Menu = LimboMenu)) and
++    (HoveredButton = nil) then
++    GameMenuNavigate(1);
+ end;
+ 
+ function GameMenuAction(Menu: PGameMenu; ButtonIndex: Integer): Boolean;
+@@ -518,6 +525,63 @@ begin
+   end;
+ end;
+ 
++function GameMenuNavigate(Direction: Integer): Boolean;
++var
++  Menu: PGameMenu;
++  i, Index, Count: Integer;
++begin
++  Result := False;
++  Menu := nil;
++  if EscMenu.Active then
++    Menu := EscMenu
++  else if TeamMenu.Active then
++    Menu := TeamMenu
++  else if LimboMenu.Active then
++    Menu := LimboMenu
++  else if KickMenu.Active then
++    Menu := KickMenu
++  else if MapMenu.Active then
++    Menu := MapMenu;
++  if Menu = nil then
++    Exit;
++
++  Count := 0;
++  for i := Low(Menu.Button) to High(Menu.Button) do
++    if Menu.Button[i].Active then
++      Inc(Count);
++  if Count = 0 then
++    Exit;
++
++  if HoveredMenu = Menu then
++    Index := HoveredButtonIndex
++  else if Direction > 0 then
++    Index := Low(Menu.Button) - 1
++  else
++    Index := High(Menu.Button) + 1;
++
++  for i := 1 to Length(Menu.Button) do
++  begin
++    Index := Index + Direction;
++    if Index < Low(Menu.Button) then
++      Index := High(Menu.Button)
++    else if Index > High(Menu.Button) then
++      Index := Low(Menu.Button);
++    if Menu.Button[Index].Active then
++      Break;
++  end;
++
++  HoveredMenu := Menu;
++  HoveredButton := @Menu.Button[Index];
++  HoveredButtonIndex := Index;
++  // Move the visible cursor onto the selected entry as well.
++  if _rscala.x <> 0 then
++    mx := (HoveredButton.x1 + HoveredButton.x2) / 2 / _rscala.x;
++  if _rscala.y <> 0 then
++    my := (HoveredButton.y1 + HoveredButton.y2) / 2 / _rscala.y;
++  PlaySound(SFX_MENUCLICK);
++  Result := True;
++end;
++
+ function GameMenuClick(): Boolean;
+ begin
+   Result := False;

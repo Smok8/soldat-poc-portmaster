@@ -1,0 +1,36 @@
+diff --git a/server/Main.pas b/server/Main.pas
+index 7c910d5..d43cdee 100644
+--- a/server/Main.pas
++++ b/server/Main.pas
+@@ -198,24 +198,19 @@ end;
+ 
+ procedure RunServer;
+ begin
+-  if IsRoot then
++  // PortMaster on Knulli/ROCKNIX runs everything as root, and the local
++  // bots server must start there. Allow it only when explicitly opted in
++  // via OPENSOLDAT_ALLOW_ROOT=1 (set by the PortMaster launcher for the
++  // local server); default upstream behaviour is unchanged.
++  if IsRoot and (GetEnvironmentVariable('OPENSOLDAT_ALLOW_ROOT') <> '1') then
+   begin
+     WriteLn('You are running OpenSoldatServer as root! Don''t do that! ' +
+       'There are not many valid' + #10 +
+       'reasons for this and it can, in theory, cause great damage!');
+     Exit;
+-
+-    // TODO: Add -r and --allow-root commandline option
+-    {
+-    if not AllowRoot then
+-      Exit;
+-
+-    WriteLn('You have been warned.' + #10 +
+-      'Hit CTRL+C now if you don''t want to run OpenSoldatServer as root.' + #10 +
+-      'OpenSoldatServer will start in 30 seconds.');
+-    Sleep(30000);
+-    }
+   end;
++  if IsRoot then
++    WriteLn('Running OpenSoldatServer as root (OPENSOLDAT_ALLOW_ROOT=1).');
+ 
+   SetSigHooks;
+ 
