@@ -5,6 +5,10 @@ OpenSoldat es el shooter 2D lateral gratuito y de código abierto con
 jetpacks, bots y modos clásicos como capturar la bandera.
 Web oficial: https://opensoldat.com
 
+![OpenSoldat en juego](https://onfoss.org/assets/img/screenshots/opensoldat.jpg)
+
+*Captura de OpenSoldat en partida (vía [onFOSS](https://onfoss.org/resources.html)).*
+
 > **Estado: experimental / prueba de concepto.** El port arranca y se
 > juega contra bots en una Anbernic RG40XX H (H700, Knulli), pero
 > OpenSoldat nació como juego de ratón y apuntar con stick es muy
