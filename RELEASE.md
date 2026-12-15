@@ -30,6 +30,7 @@ tarjeta SD y abre PortMaster para que lo instale. Necesitas dos
 sticks analógicos.
 
 MD5: `c1399ff136ed424a2d4fa4d46fb914ea`
+SHA-256: `3166c971f5256b5758d7c4adc9e15fa67913b50b38b6e6f9d50eabbfd452a178`
 
 ### Aviso honesto
 

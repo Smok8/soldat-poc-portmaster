@@ -20,7 +20,8 @@ Web oficial: https://opensoldat.com
 - Partida local contra bots sin conexión: el lanzador arranca un
   servidor local (CTF, 4 bots por equipo) y el cliente se conecta solo.
 - Los 34 mapas CTF del juego en rotación y votación de mapa.
-- Menús dentro del juego en español.
+- Menús dentro del juego en español (130 cadenas gettext;
+  algún texto secundario puede seguir en inglés).
 - Controles twin-stick con gptokeyb, navegación de menús con cruceta
   y resaltado ámbar de la selección.
 - Zoom de cámara (`r_zoom -0.45`) para ver los personajes más grandes
@@ -36,6 +37,8 @@ Web oficial: https://opensoldat.com
 
 Necesitas una consola aarch64 con PortMaster y dos sticks analógicos.
 Probado en RG40XX H con Knulli.
+MD5 del zip v7: `c1399ff136ed424a2d4fa4d46fb914ea` ·
+SHA-256: `3166c971f5256b5758d7c4adc9e15fa67913b50b38b6e6f9d50eabbfd452a178`.
 
 ## 🚀 Cómo empezar la partida
 

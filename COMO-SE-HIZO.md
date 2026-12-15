@@ -1,4 +1,4 @@
-# Cómo se hizo el port de OpenSoldat a PortMaster
+# 🛠️ Cómo se hizo el port de OpenSoldat a PortMaster
 
 Resumen técnico. El detalle completo, paso a paso y con cada error,
 está en [BUILD.md](BUILD.md).
@@ -60,3 +60,76 @@ dedicado propio de la misma versión.
 - La config real del usuario vive en
   `home/.local/share/OpenSoldat/OpenSoldat/configs/`, no en la
   plantilla `configs/` del paquete.
+
+## 🔁 Reproducirlo paso a paso
+
+Base exacta usada: `opensoldat/opensoldat` rama 1.8, commit
+`8feeb64` (el `soldat.smod` lo descarga CMake de
+`opensoldat/base` v0.4 con SHA1 verificado; no se modifica).
+Host: Ubuntu 24.04 x86_64. En este repo van los parches, el
+lanzador, la traducción y la toolchain; **no** van binarios ni
+assets (esos van en el zip de la release).
+
+```bash
+git clone https://github.com/opensoldat/opensoldat.git src
+cd src && git checkout 8feeb64 && cd ..
+for p in patches/*.patch; do git -C src apply "../$p"; done
+```
+
+1. **Sysroot arm64**: las librerías arm64 no se instalan en el
+   host; se descargan los `.deb` arm64 (SDL2 2.30, OpenAL,
+   PhysFS 3.0.2, FreeType, protobuf 3.21, OpenSSL 3.0, zlib,
+   libpng, bzip2, brotli + runtimes) y se extraen con
+   `dpkg-deb -x` a `sysroot-arm64/`.
+2. **FreePascal cruzado**: compilar FPC 3.2.2 oficial con
+   `make crossall CPU_TARGET=aarch64 OS_TARGET=linux
+   BINUTILSPREFIX=aarch64-linux-gnu- CROSSOPT="-O2"` y
+   `make crossinstall ... INSTALL_PREFIX=$PWD/../fpc-cross`
+   (detalle y validación hello-world en BUILD.md §3). El wrapper
+   [`toolchain/bin/fpc`](toolchain/bin/fpc) restringe las
+   unidades; exporta `OPENSOLDAT_ROOT` si tu copia no está en
+   `~/workspace/opensoldat`.
+3. **Stub CSU**: compilar [`toolchain/csu_stub.c`](toolchain/csu_stub.c)
+   con el gcc aarch64 (glibc ≥ 2.34 quitó `__libc_csu_*`).
+4. **Configurar y compilar** con
+   [`toolchain/aarch64.cmake`](toolchain/aarch64.cmake):
+
+   ```bash
+   mkdir build && cd build
+   FPC=$PWD/../toolchain/bin/fpc cmake ../src \
+     -DCMAKE_TOOLCHAIN_FILE=$PWD/../toolchain/aarch64.cmake \
+     -DCMAKE_BUILD_TYPE=Release -DBUILD_CLIENT=1 -DBUILD_SERVER=1 \
+     -DBUILD_SCRIPTCORE=0 -DADD_ASSETS=1 \
+     -DCMAKE_Pascal_FLAGS="-dSDL_NO_X11 -k--allow-shlib-undefined -k$PWD/../toolchain/csu_stub.o"
+   make -j4
+   ```
+
+   `BUILD_SCRIPTCORE=0` es obligatorio: PascalScript revienta en
+   aarch64. Resultado esperado: `opensoldat` y
+   `opensoldatserver` ELF ARM aarch64, stripped, GLIBC máx.
+   2.34 en el cliente (2.38 en GameNetworkingSockets).
+5. **Español**: `python3 translation/make_es_mo.py` regenera
+   `es.mo` desde [`translation/es.po`](translation/es.po) con
+   tabla hash PJW (imprescindible, ver arriba).
+6. **Paquete**: estructura PortMaster con `OpenSoldat.sh`,
+   `port.json` (`version: 4` fijo), `gameinfo.xml`, portada y
+   carpeta `opensoldat/` (binarios, `soldat.smod`, `libs.aarch64/`,
+   `gl4es.aarch64/`, `configs/`, `txt/es.mo`, `opensoldat.gptk`).
+   Antes de entregar: `bash -n OpenSoldat.sh`, testzip limpio y
+   validador de autoinstall.
+
+## 🧪 Pruebas (qué se verificó y dónde)
+
+| Versión | Dónde | Resultado |
+|---|---|---|
+| v1 | RG40XX H | Crash `EDivByZero`: `es.mo` sin tabla hash; servidor local caído |
+| v2 | RG40XX H | Español OK; servidor moría por correr como root |
+| v3 | RG40XX H | Servidor+bots OK, cliente conecta; controles confusos |
+| v4 | RG40XX H | Auto-Alpha, menús con cruceta, jetpack LT; mira rápida |
+| v5 | RG40XX H | Mira lenta, zoom, resaltado ámbar, voto de mapa |
+| v6 | Local + hardware | 34 mapas CTF en rotación/votación |
+| v7 | RG40XX H | Zoom -0.45, `mouse_scale 5120`; veredicto experimental/POC |
+
+Sin probar: online (sin buscador; solo conexión directa),
+otras consolas/firmwares y partidas largas. Detalle de cada
+iteración, con errores y causas raíz, en [BUILD.md](BUILD.md).

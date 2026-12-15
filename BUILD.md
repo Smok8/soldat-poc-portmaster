@@ -1,9 +1,19 @@
 # OpenSoldat → PortMaster (aarch64): cómo se construyó
 
-Port personal de aprendizaje de Smok para Anbernic RG40XX H (H700,
-Mali-G31, 1 GB RAM, 640x480, Knulli, dos sticks). Paquete:
-`opensoldat-portmaster.zip`. Sin probar aún en hardware: la confirmación en hardware
-es en la consola.
+Port experimental / prueba de concepto de Smok para Anbernic
+RG40XX H (H700, Mali-G31, 1 GB RAM, 640x480, Knulli, dos sticks).
+**Estado actual: v7** (`opensoldat-portmaster-v7.zip`, MD5
+`c1399ff136ed424a2d4fa4d46fb914ea`), probada en hardware real:
+arranca, entra en partida local CTF contra bots y se juega, pero
+apuntar con stick es muy difícil porque OpenSoldat nació como
+juego de ratón. El online **no** está probado y el cliente 1.8
+**no tiene buscador de servidores** (ver §14).
+
+> Las secciones 1-8 describen la construcción de la **v1** tal
+> como se hizo, incluidos sus riesgos de entonces; las secciones
+> 9-14 son el historial de pruebas en hardware y correcciones
+> hasta la v7. No leas «qué probar» de una sección antigua como
+> pendiente actual.
 
 ## 1. Código y dependencias
 
@@ -22,7 +32,7 @@ es en la consola.
 ## 2. Entorno (VM Ubuntu 24.04 x86_64)
 
 Apt tras el proxy: pasar el proxy por línea de comandos (ver
-`~/workspace/assaultcube/BUILD.md` sección 2; `/tmp/apt.sh` +
+un `apt.sh` propio +
 `/tmp/aptsources` con amd64 en archive.ubuntu.com y arm64 en
 ports.ubuntu.com, `dpkg --add-architecture arm64`).
 
@@ -140,7 +150,7 @@ las 130 cadenas `_()` del fuente, se tradujeron y se generó
   R1 lanzar arma, Start menú, Select marcador. `mouse_scale 3072`.
 - Portada 640x480 con icono y textura del propio juego.
 
-## 8. Riesgos y qué probar en hardware
+## 8. Riesgos de la v1 y qué se probó en hardware (histórico)
 
 1. Arranque y render gl4es en Mali-G31 (pipeline fijo). Si la ventana
    no crea contexto GL, mirar `log.txt` (banner gl4es, ldd).
@@ -151,9 +161,11 @@ las 130 cadenas `_()` del fuente, se tradujeron y se generó
 4. Partida con bots: fps, audio OpenAL, jetpack, granadas.
 5. Menús en español y legibilidad a 640x480.
 6. Guardados/ajustes dentro de la carpeta del port al salir y volver.
-7. Online por Wi-Fi (sin servidor local:
-   `OPENSOLDAT_NO_LOCAL_SERVER=1`); ojo, el `.smod` va sin modificar,
-   así que el checksum debería ser el oficial.
+7. Online: el cliente 1.8 no tiene buscador de servidores ni
+   menú principal; solo conexión directa con
+   `OPENSOLDAT_CONNECT="IP [PUERTO]"`. No se probó (ver §14).
+   El `.smod` va sin modificar, así que su checksum debería ser
+   el oficial.
 
 ## 9. Primera prueba en hardware y paquete v2 (2026-12-12)
 

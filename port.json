@@ -1,1 +1,30 @@
-{"attr": {"arch": ["aarch64"], "desc": "OpenSoldat, the free open-source 2D side-view shooter with jetpacks. Personal learning port: local server with bots starts automatically for solo offline play, online over Wi-Fi also possible. In-game menus translated to Spanish. Desktop OpenGL via bundled gl4es, twin-stick controls via gptokeyb.", "genres": ["action", "shooter"], "image": {}, "inst": "Ready to run. Needs two analog sticks. Starts a local bot match automatically.", "porter": ["Smok"], "reqs": ["analog_2"], "rtr": true, "runtime": null, "title": "OpenSoldat"}, "items": ["OpenSoldat.sh", "opensoldat"], "items_opt": [], "name": "opensoldat.zip", "version": 4}
+{
+  "attr": {
+    "arch": [
+      "aarch64"
+    ],
+    "desc": "OpenSoldat, the free open-source 2D side-view shooter with jetpacks. EXPERIMENTAL proof of concept: local server with bots starts automatically for solo offline play. Aiming with a stick is hard (mouse game). No server browser in the 1.8 client; online untested, direct connect only. In-game menus in Spanish. Desktop OpenGL via bundled gl4es, twin-stick via gptokeyb.",
+    "genres": [
+      "action",
+      "shooter"
+    ],
+    "image": {},
+    "inst": "Experimental POC. Ready to run, needs two analog sticks. Starts a local bot match automatically.",
+    "porter": [
+      "Smok"
+    ],
+    "reqs": [
+      "analog_2"
+    ],
+    "rtr": true,
+    "runtime": null,
+    "title": "OpenSoldat"
+  },
+  "items": [
+    "OpenSoldat.sh",
+    "opensoldat"
+  ],
+  "items_opt": [],
+  "name": "opensoldat.zip",
+  "version": 4
+}
