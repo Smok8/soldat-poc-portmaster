@@ -1,5 +1,9 @@
 # 🪖 OpenSoldat para PortMaster (experimental)
 
+📸 **Capturas del port (640×480):**
+
+![En juego](screenshots/screenshot.png)
+
 Port de **OpenSoldat** a PortMaster (aarch64) hecho por **Smok**.
 OpenSoldat es el shooter 2D lateral gratuito y de código abierto con
 jetpacks, bots y modos clásicos como capturar la bandera.
